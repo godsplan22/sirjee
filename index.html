@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sirjee for Android</title>
+<meta name="description" content="Sirjee for Android: pick your numbers, keep every ticket, check results and claim in the app or at a partner outlet. 18+ only.">
+<!-- Local preview: keep search engines out. Remove only at launch. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1530">
+<link rel="icon" type="image/png" href="assets/img/sirjee-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>
+  (function (d) {
+    d.className = d.className.replace('no-js', 'js');
+    try { if (sessionStorage.getItem('sj-age') !== 'ok') d.classList.add('gate-open'); }
+    catch (e) { d.classList.add('gate-open'); }
+  })(document.documentElement);
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ AGE GATE ============ -->
+<div class="gate" data-gate role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate__card">
+    <span class="gate__logo"><img src="assets/img/sirjee-logo.png" alt="" width="76" height="76"></span>
+    <p class="kicker kicker--center">Before you enter</p>
+    <h2 id="gate-title" class="gate__title">Sirjee is for <em>adults only.</em></h2>
+    <p class="gate__text">Please confirm you are 18 or older. Sirjee is only offered where its operator holds a licence.</p>
+    <div class="gate__actions">
+      <button class="btn btn--gold" type="button" data-gate-yes>I'm 18 or older</button>
+      <button class="btn btn--ghost" type="button" data-gate-no>I'm under 18</button>
+    </div>
+    <p class="gate__no" data-gate-msg hidden>Sorry, Sirjee isn't available to you. Please come back when you're 18.</p>
+  </div>
+</div>
+
+<div class="draft-bar" data-draft-only role="note">
+  <span class="draft-bar__dot" aria-hidden="true"></span>
+  <strong>Local preview</strong><span class="draft-bar__sep" aria-hidden="true">·</span>Licence pending verification<span class="draft-bar__sep" aria-hidden="true">·</span>Not for distribution
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" data-header>
+  <div class="wrap site-header__inner">
+    <a class="brand" href="#top" aria-label="Sirjee, back to top">
+      <span class="brand__mark"><img src="assets/img/sirjee-logo.png" alt="" width="36" height="36"></span>
+      <span class="brand__word">Sirjee</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#safe">Play safe</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--gold btn--small" href="downloads/sirjee-v1.0.apk" download data-download>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      Download
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <canvas class="rosette hero__rosette" data-guilloche="hero" aria-hidden="true"></canvas>
+  <div class="hero__frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow reveal">Sirjee for Android <span class="eyebrow__sep">/</span> Version <span data-cfg="app.version">1.0</span></p>
+      <h1 class="display reveal" style="--d:1">A ticket counter <em>in your pocket.</em></h1>
+      <p class="lead reveal" style="--d:2">Choose a draw, pick your numbers, keep every ticket and check results the moment a draw closes. Claim in the app, or at a Sirjee partner outlet.</p>
+
+      <div class="hero__cta reveal" style="--d:3">
+        <a class="ticket-btn" href="downloads/sirjee-v1.0.apk" download data-download>
+          <span class="ticket-btn__main">
+            <svg class="ico ico--lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span class="ticket-btn__label"><small>Download for</small>Android</span>
+          </span>
+          <span class="ticket-btn__stub"><small>APK</small><span data-cfg="app.sizeLabel">7.8 MB</span></span>
+        </a>
+        <a class="link-arrow" href="#install">How to install <span aria-hidden="true">→</span></a>
+      </div>
+
+      <ul class="hero__meta reveal" style="--d:4">
+        <li><span class="badge-18">18+</span> Adults only</li>
+        <li>Android 7.0 or newer</li>
+        <li>Draw times in GST</li>
+      </ul>
+    </div>
+
+    <div class="hero__visual" data-tilt role="img" aria-label="The Sirjee app showing an Evening Draw ticket with the numbers 7, 14, 23, 38 and 52, next to a printed ticket.">
+      <div class="tilt-stage" data-tilt-stage>
+
+        <!-- Phone -->
+        <div class="phone layer layer--phone" aria-hidden="true">
+          <div class="phone__screen">
+            <div class="ui">
+              <div class="ui-status"><span>20:41</span><span class="ui-status__icons"><i></i><i></i><i></i></span></div>
+              <div class="ui-top">
+                <span class="ui-brand"><img src="assets/img/sirjee-logo.png" alt=""><b>Sirjee</b></span>
+                <span class="ui-points">1,250 <small>pts</small></span>
+              </div>
+              <p class="ui-hello">Good evening<span>3 tickets in tonight's draws</span></p>
+              <div class="ui-card">
+                <div class="ui-card__head"><span class="ui-chip">Pick 5</span><span class="ui-time">Closes 21:00 GST</span></div>
+                <p class="ui-card__title">Evening Draw</p>
+                <div class="ui-balls"><span>07</span><span>14</span><span>23</span><span>38</span><span>52</span></div>
+                <div class="ui-grid" data-mini-grid data-sel="7,14,23,38,52"></div>
+                <div class="ui-actions"><span class="ui-btn ui-btn--gold">Quick Play</span><span class="ui-btn">Buy ticket</span></div>
+              </div>
+              <div class="ui-tabs"><span class="is-on">Home</span><span>Tickets</span><span>Results</span><span>Wallet</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Printed ticket -->
+        <div class="layer layer--ticket" aria-hidden="true">
+          <div class="mini-ticket">
+            <div class="mini-ticket__body">
+              <svg class="mini-ticket__wm" data-guilloche-svg="mini" viewBox="-100 -100 200 200"></svg>
+              <span class="mini-ticket__kicker">Sirjee · Ticket</span>
+              <span class="mini-ticket__serial">No. SJ-26-1121-0417</span>
+              <div class="mini-ticket__nums"><b>07</b><b>14</b><b>23</b><b>38</b><b>52</b></div>
+              <span class="mini-ticket__status">Evening Draw · 21:00 GST</span>
+            </div>
+            <div class="mini-ticket__stub"><span class="qr" data-qr="SJ-26-1121-0417"></span></div>
+            <span class="foil"></span>
+          </div>
+        </div>
+
+        <!-- Floating chip -->
+        <div class="float-chip layer layer--chip" aria-hidden="true">
+          <span class="float-chip__spark"></span>
+          <span><b>Quick Play</b><small>5 numbers · 1 tap</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DUBAI CLOCK ============ -->
+<section class="clockband" aria-label="Current time in Dubai">
+  <div class="wrap clockband__inner">
+    <span class="clockband__city">Dubai</span>
+    <div class="flapclock" data-flapclock aria-hidden="true"></div>
+    <span class="clockband__tz">GST<span>UTC+4</span></span>
+    <p class="clockband__note">Every draw closes on Dubai time. The app shows it in GST, and so does this clock.</p>
+    <span class="sr-only" data-clock-sr></span>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="section ink" id="features">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker">Inside the app</p>
+      <h2 class="h2">Built around <em>the ticket.</em></h2>
+    </header>
+
+    <div class="bento">
+      <article class="card card--tickets reveal">
+        <div class="card__copy">
+          <span class="card__tag">Tickets</span>
+          <h3>Every ticket, one tab.</h3>
+          <p>Pending, won, claimed or expired. Each ticket keeps its numbers, its draw and its status, so you never have to dig for a receipt.</p>
+        </div>
+        <ul class="tlist" aria-label="Example tickets">
+          <li><div><b>Evening Draw</b><span>07 · 14 · 23 · 38 · 52</span></div><span class="chip chip--pending">Pending</span></li>
+          <li><div><b>Weekend Draw</b><span>03 · 19 · 27 · 41 · 60</span></div><span class="chip chip--won">Won</span></li>
+          <li><div><b>Morning Draw</b><span>11 · 22 · 35 · 44 · 58</span></div><span class="chip chip--claimed">Claimed</span></li>
+          <li><div><b>Evening Draw</b><span>05 · 16 · 29 · 33 · 47</span></div><span class="chip chip--expired">Expired</span></li>
+        </ul>
+      </article>
+
+      <article class="card card--results reveal" style="--d:1">
+        <div class="card__copy">
+          <span class="card__tag">Results</span>
+          <h3>Results that point at you.</h3>
+          <p>When a draw closes, the numbers you matched light up on your own ticket.</p>
+        </div>
+        <div class="res" aria-hidden="true">
+          <div class="res__row"><span class="res__label">Draw</span><span class="res__balls"><i class="is-draw">07</i><i class="is-draw">19</i><i class="is-draw">23</i><i class="is-draw">41</i><i class="is-draw">56</i></span></div>
+          <div class="res__row"><span class="res__label">You</span><span class="res__balls"><i class="is-hit">07</i><i>14</i><i class="is-hit">23</i><i>38</i><i>52</i></span></div>
+          <p class="res__note"><b>2 matched</b> · breakdown on the ticket</p>
+        </div>
+      </article>
+
+      <article class="card card--quick reveal" style="--d:2">
+        <div class="card__copy">
+          <span class="card__tag">Quick Play</span>
+          <h3>Five numbers, one tap.</h3>
+          <p>No favourite numbers? Quick Play picks them for you.</p>
+        </div>
+        <div class="slots" aria-hidden="true">
+          <span class="slot" data-slot><span class="slot__strip"><span>07</span></span></span>
+          <span class="slot" data-slot><span class="slot__strip"><span>14</span></span></span>
+          <span class="slot" data-slot><span class="slot__strip"><span>23</span></span></span>
+          <span class="slot" data-slot><span class="slot__strip"><span>38</span></span></span>
+          <span class="slot" data-slot><span class="slot__strip"><span>52</span></span></span>
+        </div>
+      </article>
+
+      <article class="card card--share reveal">
+        <div class="card__copy">
+          <span class="card__tag">Share &amp; print</span>
+          <h3>Send it. Print it.</h3>
+          <p>Share a ticket as a file, or print it at a partner outlet. The QR code goes with it.</p>
+        </div>
+        <div class="share-art" aria-hidden="true">
+          <div class="share-art__ticket">
+            <span class="qr" data-qr="SJ-26-1121-0388"></span>
+            <div><b>SJ-26-1121-0388</b><small>Evening Draw · Pick 5</small></div>
+          </div>
+          <div class="share-art__actions">
+            <span><svg class="ico" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4m-7.6 6.8 7.6 4.4"/></svg>Share</span>
+            <span><svg class="ico" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><path d="M7 14h10v7H7z"/></svg>Print</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--wallet reveal" style="--d:1">
+        <div class="card__copy">
+          <span class="card__tag">Wallet</span>
+          <h3>Your points, in plain sight.</h3>
+          <p>Balance, top-ups, tickets and claims, all listed in one place.</p>
+        </div>
+        <div class="wallet" aria-hidden="true">
+          <div class="wallet__card">
+            <svg class="wallet__wm" data-guilloche-svg="card" viewBox="-100 -100 200 200"></svg>
+            <small>Points balance</small>
+            <b>1,250</b>
+            <span>Sirjee</span>
+          </div>
+          <ul class="wallet__ledger">
+            <li><span>Top-up · partner outlet</span><b class="is-plus">+500</b></li>
+            <li><span>Ticket · Evening Draw</span><b>−50</b></li>
+            <li><span>Claim · Weekend Draw</span><b class="is-plus">+250</b></li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="card card--pin reveal" style="--d:2">
+        <div class="card__copy">
+          <span class="card__tag">Security</span>
+          <h3>A PIN on withdrawals.</h3>
+          <p>Withdrawals need your PIN, so a lost phone doesn't mean lost points.</p>
+        </div>
+        <div class="pin" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARTNER OUTLETS ============ -->
+<section class="section paper-2 grain" id="outlets">
+  <div class="wrap outlets">
+    <div class="outlets__copy reveal">
+      <p class="kicker">Partner outlets</p>
+      <h2 class="h2">Prefer paper? <em>The counter still works.</em></h2>
+      <p class="body">Sirjee partner outlets can print your ticket, scan its QR code, top up your points and handle withdrawals. It's the same ticket and the same account, on paper or on your phone.</p>
+      <ul class="ticks">
+        <li>Print any ticket from your account</li>
+        <li>Scan the QR code to check or claim</li>
+        <li>Top up points, or withdraw them</li>
+      </ul>
+    </div>
+
+    <div class="receipt-wrap reveal" style="--d:1" aria-hidden="true">
+      <div class="receipt">
+        <p class="receipt__brand">SIRJEE</p>
+        <p class="receipt__sub">Partner outlet · Dubai</p>
+        <hr>
+        <dl class="receipt__rows">
+          <div><dt>Ticket</dt><dd>SJ-26-1121-0417</dd></div>
+          <div><dt>Draw</dt><dd>Evening · 21:00 GST</dd></div>
+          <div><dt>Numbers</dt><dd>07 14 23 38 52</dd></div>
+          <div><dt>Status</dt><dd>Pending</dd></div>
+        </dl>
+        <hr>
+        <span class="qr receipt__qr" data-qr="SJ-26-1121-0417-R"></span>
+        <p class="receipt__foot">Scan at any partner outlet<br>to check or claim this ticket.</p>
+        <p class="receipt__foot receipt__foot--small">18+ · Play responsibly</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INSTALL ============ -->
+<section class="section ink-2" id="install">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <p class="kicker">Install in a minute</p>
+      <h2 class="h2">From download to sign-in <em>in four taps.</em></h2>
+    </header>
+
+    <div class="install">
+      <div class="install__phone" aria-hidden="true">
+        <div class="phone phone--install">
+          <div class="phone__screen">
+
+            <div class="iscreen is-on" data-screen="0">
+              <div class="sys sys--browser">
+                <div class="sys-status"><span>20:41</span><span class="ui-status__icons"><i></i><i></i><i></i></span></div>
+                <div class="sys-url"><span class="sys-url__lock"></span>Sirjee · Download</div>
+                <div class="sys-page">
+                  <span class="sys-page__logo"><img src="assets/img/sirjee-logo.png" alt=""></span>
+                  <p class="sys-page__title">Sirjee for Android</p>
+                  <span class="sys-page__btn">Download</span>
+                </div>
+                <div class="sys-toast">
+                  <span class="sys-toast__icon"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+                  <span class="sys-toast__text"><b>sirjee-v1.0.apk</b><small>Download complete · 7.8 MB</small></span>
+                  <span class="sys-toast__action">Open</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="iscreen" data-screen="1">
+              <div class="sys sys--settings">
+                <div class="sys-status sys-status--dark"><span>20:42</span><span class="ui-status__icons"><i></i><i></i><i></i></span></div>
+                <div class="sys-bar"><span class="sys-bar__back">←</span>Install unknown apps</div>
+                <div class="sys-appline">
+                  <span class="sys-appicon"></span>
+                  <span><b>Browser</b><small>The app you downloaded with</small></span>
+                </div>
+                <div class="sys-toggle-row"><span>Allow from this source</span><span class="sys-toggle"><i></i></span></div>
+                <p class="sys-hint">Only allow sources you trust. You can turn this off again after installing.</p>
+              </div>
+            </div>
+
+            <div class="iscreen" data-screen="2">
+              <div class="sys sys--dim">
+                <div class="sys-status"><span>20:42</span><span class="ui-status__icons"><i></i><i></i><i></i></span></div>
+                <div class="sys-dialog">
+                  <span class="sys-dialog__icon"><img src="assets/img/sirjee-logo.png" alt=""></span>
+                  <b>Sirjee</b>
+                  <p>Do you want to install this app?</p>
+                  <div class="sys-dialog__actions"><span>Cancel</span><span class="is-primary">Install</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="iscreen" data-screen="3">
+              <div class="app-signup">
+                <div class="sys-status"><span>20:43</span><span class="ui-status__icons"><i></i><i></i><i></i></span></div>
+                <div class="app-signup__head"><img src="assets/img/sirjee-logo.png" alt=""><b>Sirjee</b></div>
+                <p class="app-signup__title">Create your account</p>
+                <span class="app-signup__field"><small>Email</small>you@example.com</span>
+                <span class="app-signup__field"><small>Phone</small>+971 •• ••• ••••</span>
+                <span class="app-signup__field"><small>Password</small>••••••••••</span>
+                <span class="app-signup__btn">Sign up</span>
+                <p class="app-signup__alt">Already have an account? <b>Log in</b></p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <ol class="install__steps">
+        <li class="istep is-active" data-step="0">
+          <span class="istep__n">1</span>
+          <h3>Download the APK</h3>
+          <p>Tap Download. Your phone saves <code data-cfg="app.fileName">sirjee-v1.0.apk</code> to your Downloads folder.</p>
+          <div class="istep__mini" data-mini></div>
+        </li>
+        <li class="istep" data-step="1">
+          <span class="istep__n">2</span>
+          <h3>Allow this one install</h3>
+          <p>Android asks before installing apps from outside an app store. Tap Settings, switch on <b>Allow from this source</b> for your browser, then go back. You can switch it off again afterwards.</p>
+          <div class="istep__mini" data-mini></div>
+        </li>
+        <li class="istep" data-step="2">
+          <span class="istep__n">3</span>
+          <h3>Install</h3>
+          <p>Tap Install, wait a few seconds, then tap Open.</p>
+          <div class="istep__mini" data-mini></div>
+        </li>
+        <li class="istep" data-step="3">
+          <span class="istep__n">4</span>
+          <h3>Create your account</h3>
+          <p>Sign up with your email and phone number, verify your email, and you're in.</p>
+          <div class="istep__mini" data-mini></div>
+        </li>
+      </ol>
+    </div>
+
+    <p class="install__note reveal">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.4 8 9 4.6-.6 8-4.6 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>Only install Sirjee from this page. To make sure the file is genuine, compare its fingerprint with the one under <a href="#file">Inside the file</a>.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ INSIDE THE FILE ============ -->
+<section class="section paper grain" id="file">
+  <div class="wrap file">
+    <header class="section-head reveal">
+      <p class="kicker">Inside the file</p>
+      <h2 class="h2">Know exactly <em>what you're installing.</em></h2>
+    </header>
+
+    <div class="spec reveal">
+      <div class="spec__head">
+        <div>
+          <p class="spec__title">Sirjee for Android</p>
+          <p class="spec__sub">Release <span data-cfg="app.version">1.0</span> · build <span data-cfg="app.build">1</span></p>
+        </div>
+        <span class="spec__seal" aria-hidden="true">
+          <svg data-guilloche-svg="seal" viewBox="-100 -100 200 200"></svg>
+          <b>v<span data-cfg="app.version">1.0</span></b>
+        </span>
+      </div>
+      <dl class="spec__list">
+        <div><dt>File</dt><dd><code data-cfg="app.fileName">sirjee-v1.0.apk</code></dd></div>
+        <div><dt>Size</dt><dd data-cfg="app.sizeLabel">7.8 MB</dd></div>
+        <div><dt>Works on</dt><dd><span data-cfg="app.minAndroid">Android 7.0</span> and newer</dd></div>
+        <div><dt>Built for</dt><dd data-cfg="app.builtFor">Android 16 (API 36)</dd></div>
+        <div><dt>Package</dt><dd><code data-cfg="app.packageName">user.SirJee.app</code></dd></div>
+        <div class="spec__hash"><dt>File SHA-256</dt><dd><code data-cfg="app.sha256"></code><button class="copy" type="button" data-copy="app.sha256">Copy</button></dd></div>
+        <div class="spec__hash"><dt>Signing certificate SHA-256</dt><dd><code data-cfg="app.signingSha256"></code><button class="copy" type="button" data-copy="app.signingSha256">Copy</button></dd></div>
+      </dl>
+      <details class="howto">
+        <summary>How to check the fingerprint</summary>
+        <p>On a computer, run one of these in the folder where you saved the file. The result must match the File SHA-256 above exactly.</p>
+        <p><span class="howto__os">Mac / Linux</span><code>shasum -a 256 sirjee-v1.0.apk</code></p>
+        <p><span class="howto__os">Windows</span><code>certutil -hashfile sirjee-v1.0.apk SHA256</code></p>
+      </details>
+    </div>
+
+    <div class="perms reveal" style="--d:1">
+      <h3 class="perms__title">What the app asks for</h3>
+      <ul class="perms__list">
+        <li>
+          <span class="perm-ico"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+          <div><b>Internet</b><p>To sign in, load draws and keep your tickets in sync.</p></div>
+        </li>
+        <li>
+          <span class="perm-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          <div><b>Camera</b><p>Only to scan ticket QR codes. You can say no.</p></div>
+        </li>
+        <li>
+          <span class="perm-ico"><svg class="ico" viewBox="0 0 24 24"><path d="M8 3h8v4l-2 3v11h-4V10L8 7z"/><path d="M12 13v2"/></svg></span>
+          <div><b>Flashlight</b><p>To light up a ticket while you scan it.</p></div>
+        </li>
+      </ul>
+      <p class="perms__none">Sirjee doesn't ask for your contacts, messages, location, microphone or files.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAY SAFE ============ -->
+<section class="section paper-3 grain" id="safe">
+  <div class="wrap safe">
+    <div class="safe__seal reveal" aria-hidden="true">
+      <svg class="seal" viewBox="0 0 200 200">
+        <defs><path id="sealPath" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <g class="seal__spin">
+          <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 4"/>
+          <text class="seal__ring"><textPath href="#sealPath" textLength="484" lengthAdjust="spacing">ADULTS ONLY · PLAY RESPONSIBLY · KNOW YOUR LIMIT ·</textPath></text>
+        </g>
+        <text class="seal__num" x="100" y="117" text-anchor="middle">18+</text>
+      </svg>
+    </div>
+    <div class="safe__copy">
+      <header class="reveal">
+        <p class="kicker">Play safe</p>
+        <h2 class="h2">Decide your limit <em>before you play.</em></h2>
+      </header>
+      <ul class="safe__list reveal" style="--d:1">
+        <li><b>Adults only.</b> Sirjee is for people aged 18 and over.</li>
+        <li><b>Set a budget.</b> Only spend what you can afford to lose. A ticket is entertainment, not income.</li>
+        <li><b>Take breaks.</b> If you're playing more than you planned, step away.</li>
+        <li><b>Never chase losses.</b> Buying more tickets to win money back rarely ends well.</li>
+        <li><b>Need a pause?</b> Ask support to pause or close your account: <span data-cfg="support.email" data-pending="Support email pending"></span></li>
+      </ul>
+      <p class="safe__help reveal" style="--d:2">Support helpline: <span data-cfg="support.helpline" data-pending="Pending"></span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section paper grain" id="faq">
+  <div class="wrap faq">
+    <header class="section-head reveal">
+      <p class="kicker">FAQ</p>
+      <h2 class="h2">Good <em>questions.</em></h2>
+      <p class="faq__aside">Can't find yours? Write to <span data-cfg="support.email" data-pending="Support email pending"></span></p>
+    </header>
+    <div class="faq__list reveal" style="--d:1">
+      <details class="qa" open>
+        <summary>Is Sirjee free to download?</summary>
+        <div class="qa__a"><p>Yes. The app is free. You only pay for the tickets you choose to buy.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Which phones does it work on?</summary>
+        <div class="qa__a"><p>Any Android phone running Android 7.0 or newer. There's no iPhone version yet.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Why do I download it from this page?</summary>
+        <div class="qa__a"><p>Sirjee is distributed directly by its operator. Use this page to get the genuine file, and check its fingerprint under <a href="#file">Inside the file</a> if you want to be sure.</p></div>
+      </details>
+      <details class="qa">
+        <summary>How do I update the app?</summary>
+        <div class="qa__a"><p>Download the latest version from this page and install it over the old one. Your account and tickets stay as they are.</p></div>
+      </details>
+      <details class="qa">
+        <summary>What if I lose my phone?</summary>
+        <div class="qa__a"><p>Your tickets are stored in your account, not only on the phone. Sign in on your new phone and they're all there.</p></div>
+      </details>
+      <details class="qa">
+        <summary>What time zone are draws in?</summary>
+        <div class="qa__a"><p>Gulf Standard Time (UTC+4), the same as Dubai. Every draw time in the app is shown in GST.</p></div>
+      </details>
+      <details class="qa">
+        <summary>How do I claim?</summary>
+        <div class="qa__a"><p>Open the winning ticket and tap Claim Now. At a partner outlet, staff can scan the ticket's QR code instead.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Who runs Sirjee?</summary>
+        <div class="qa__a"><p>The operator and licence details are at the bottom of this page.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINALE ============ -->
+<section class="finale" aria-labelledby="finale-title">
+  <canvas class="rosette finale__rosette" data-guilloche="finale" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="reveal">
+    <div class="big-ticket-tilt" data-tilt-card>
+    <div class="big-ticket">
+      <div class="big-ticket__stub"><span>Admit one</span></div>
+      <div class="big-ticket__main">
+        <svg class="big-ticket__wm" data-guilloche-svg="ticket" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+        <p class="kicker kicker--ink">Sirjee for Android</p>
+        <h2 id="finale-title" class="display display--md">Your counter <em>is open.</em></h2>
+        <p class="big-ticket__meta">Version <span data-cfg="app.version">1.0</span> · <span data-cfg="app.sizeLabel">7.8 MB</span> · Android 7.0+</p>
+        <a class="btn btn--ink btn--lg" href="downloads/sirjee-v1.0.apk" download data-download>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Download the APK
+        </a>
+        <p class="big-ticket__small"><span class="badge-18">18+</span> Adults only · Play responsibly</p>
+        <span class="big-ticket__serial">No. SJ-26-1121-0001</span>
+      </div>
+      <span class="foil" aria-hidden="true"></span>
+    </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="brand" href="#top" aria-label="Sirjee, back to top">
+        <span class="brand__mark"><img src="assets/img/sirjee-logo.png" alt="" width="36" height="36"></span>
+        <span class="brand__word">Sirjee</span>
+      </a>
+      <p>A ticket counter in your pocket.</p>
+      <a class="btn btn--gold btn--small" href="downloads/sirjee-v1.0.apk" download data-download>Download for Android</a>
+    </div>
+
+    <nav class="footer__nav" aria-label="Footer">
+      <h3>On this page</h3>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#file">Inside the file</a>
+      <a href="#safe">Play safe</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="footer__legal">
+      <h3>Operator &amp; licence</h3>
+      <dl>
+        <div><dt>Operated by</dt><dd data-cfg="operator.name"></dd></div>
+        <div><dt>Registered address</dt><dd data-cfg="operator.address"></dd></div>
+        <div><dt>Regulator</dt><dd data-cfg="licence.regulator"></dd></div>
+        <div><dt>Licence No.</dt><dd data-cfg="licence.number"></dd></div>
+        <div><dt>Available in</dt><dd data-cfg="countries"></dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="wrap footer__bottom">
+    <p>© <span data-year>2026</span> <span data-cfg="operator.name"></span>. 18+ only. Draw times in Gulf Standard Time.</p>
+    <p class="footer__links">
+      <a data-cfg-href="legal.termsUrl">Terms</a>
+      <a data-cfg-href="legal.privacyUrl">Privacy</a>
+      <a href="#safe">Responsible play</a>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
